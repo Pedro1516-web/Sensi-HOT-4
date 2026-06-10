@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SENSI HOT</title>
+
+<meta name="theme-color" content="#FF2A2A">
+
+<link rel="manifest" href="manifest.json">
+
+<style>
+
+:root{
+--bg:#0A0A0A;
+--card:#151515;
+--red:#FF2A2A;
+--redGlow:#FF4D4D;
+--text:#fff;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+padding:20px;
+}
+
+header{
+text-align:center;
+margin-bottom:30px;
+}
+
+.logo{
+font-size:42px;
+font-weight:900;
+color:var(--red);
+text-shadow:0 0 20px var(--red);
+}
+
+.subtitle{
+margin-top:10px;
+font-size:18px;
+}
+
+.description{
+opacity:.8;
+margin-top:8px;
+}
+
+.btn-main{
+margin-top:20px;
+padding:15px 30px;
+border:none;
+border-radius:20px;
+background:var(--red);
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+.grid{
+display:grid;
+gap:20px;
+}
+
+.card{
+background:var(--card);
+padding:20px;
+border-radius:20px;
+box-shadow:0 0 15px rgba(255,42,42,.3);
+}
+
+.card h2{
+margin-bottom:10px;
+color:var(--red);
+}
+
+.card p{
+opacity:.8;
+margin-bottom:15px;
+}
+
+select{
+width:100%;
+padding:12px;
+margin-bottom:10px;
+background:#222;
+color:white;
+border:none;
+border-radius:12px;
+}
+
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:12px;
+background:var(--red);
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+.result{
+margin-top:30px;
+background:#1d0000;
+border:2px solid var(--red);
+padding:20px;
+border-radius:20px;
+display:none;
+}
+
+.result h2{
+color:var(--redGlow);
+margin-bottom:15px;
+}
+
+.history{
+margin-top:30px;
+}
+
+@media(min-width:900px){
+.grid{
+grid-template-columns:repeat(2,1fr);
+}
+}
+
+</style>
+
+</head>
+<body>
+
+<header>
+
+<div class="logo">SENSI HOT</div>
+
+<div class="subtitle">
+A Nova Geração de Sensibilidades para Free Fire
+</div>
+
+<div class="description">
+Gerador Inteligente de Sensibilidade e DPI
+</div>
+
+<button class="btn-main">
+GERAR AGORA
+</button>
+
+</header>
+
+<div class="grid">
+
+<!-- MODULO 1 -->
+
+<div class="card">
+
+<h2>Sensi dos Famosos</h2>
+
+<p>Configurações inspiradas nos pro players.</p>
+
+<select id="famoso">
+<option>Nobru</option>
+<option>Two9</option>
+<option>Marechal</option>
+<option>Freitas</option>
+<option>Blackn444</option>
+<option>Xauan</option>
+<option>Phzin</option>
+<option>Apelapato</option>
+<option>Manomax</option>
+<option>Bak</option>
+<option>Ldzinn</option>
+<option>Mandela</option>
+</select>
+
+<select id="estiloFamoso">
+<option>Balanceada</option>
+<option>Mais capa</option>
+<option>Mais controle</option>
+<option>Muito rápida</option>
+</select>
+
+<button onclick="gerarFamoso()">
+GERAR SENSI
+</button>
+
+</div>
+
+<!-- MODULO 2 -->
+
+<div class="card">
+
+<h2>Gerar Sensi Aleatória</h2>
+
+<p>Crie sua sensibilidade personalizada.</p>
+
+<select id="estiloAleatorio">
+<option>Balanceada</option>
+<option>Mais capa</option>
+<option>Mais controle</option>
+<option>Muito rápida</option>
+</select>
+
+<button onclick="gerarAleatoria()">
+GERAR SENSI
+</button>
+
+</div>
+
+<!-- MODULO 3 -->
+
+<div class="card">
+
+<h2>Sensibilidade por Arma</h2>
+
+<p>Sensibilidade focada na arma escolhida.</p>
+
+<select id="arma">
+
+<option>MP40</option>
+<option>MP5</option>
+<option>UMP</option>
+<option>M1887</option>
+<option>AK47</option>
+<option>XM8</option>
+<option>Scar</option>
+<option>M4A1</option>
+<option>Groza</option>
+<option>AWM</option>
+
+</select>
+
+<button onclick="gerarArma()">
+GERAR SENSI
+</button>
+
+</div>
+
+<!-- MODULO 4 -->
+
+<div class="card">
+
+<h2>DPI Android</h2>
+
+<p>Gerador inteligente de DPI.</p>
+
+<select id="marca">
+
+<option>Samsung</option>
+<option>Xiaomi</option>
+<option>Motorola</option>
+<option>ASUS ROG</option>
+<option>Android Geral</option>
+
+</select>
+
+<select id="perfil">
+
+<option>Fraco</option>
+<option>Médio</option>
+<option>Forte</option>
+
+</select>
+
+<select id="objetivo">
+
+<option>Mais controle</option>
+<option>Balanceado</option>
+<option>Mais rápido</option>
+
+</select>
+
+<button onclick="gerarDPI()">
+GERAR DPI
+</button>
+
+</div>
+
+<!-- MODULO 5 -->
+
+<div class="card">
+
+<h2>Cursor Móvel (iPhone)</h2>
+
+<p>Gerador de cursor móvel.</p>
+
+<select id="iphone">
+
+<option>iPhone 11</option>
+<option>iPhone 12</option>
+<option>iPhone 13</option>
+<option>iPhone 14</option>
+<option>iPhone 15</option>
+
+</select>
+
+<select id="preferencia">
+
+<option>Controle</option>
+<option>Balanceado</option>
+<option>Rápido</option>
+
+</select>
+
+<select id="modo">
+
+<option>Refinado</option>
+<option>Individual</option>
+<option>Preciso</option>
+
+</select>
+
+<button onclick="gerarCursor()">
+GERAR CURSOR
+</button>
+
+</div>
+
+</div>
+
+<div class="result" id="resultado">
+
+<h2>🔥 SENSI HOT GERADA</h2>
+
+<div id="resultadoTexto"></div>
+
+<br>
+
+<button onclick="copiarSensi()">
+COPIAR SENSI
+</button>
+
+<br><br>
+
+<button onclick="gerarNovamente()">
+GERAR NOVAMENTE
+</button>
+
+</div>
+
+<div class="history">
+
+<h2>Últimas 5 Gerações</h2>
+
+<ul id="historico"></ul>
+
+</div>
+
+<script>
+
+function random(min,max){
+return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+function gerarSensi(){
+
+return {
+geral:random(0,200),
+redDot:random(0,200),
+x2:random(0,200),
+x4:random(0,200),
+awm:random(0,200),
+olhadinha:random(0,200)
+}
+
+}
+
+function mostrarResultado
